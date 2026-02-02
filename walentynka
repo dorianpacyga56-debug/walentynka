@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zostaniesz moją walentynką? 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 420px;
+      width: 90%;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.1em;
+      margin-bottom: 30px;
+    }
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      font-size: 1em;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .yes {
+      background: #ffffff;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+    .no {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+    .heart {
+      font-size: 3em;
+      margin-bottom: 15px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="heart">❤️</div>
+    <h1>Paulina… 💕</h1>
+    <p>Jest coś, co chciałem zapytać od dłuższego czasu 😌<br/>
+    Sprawiasz, że zwykłe dni są lepsze, a uśmiech pojawia się sam.</p>
+    <h1>Zostaniesz moją walentynką? 💘</h1>
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">TAK 💖</button>
+      <button class="no" id="noBtn">NIE 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    function yesClick() {
+      document.getElementById('card').innerHTML = `
+        <div class="heart">💘</div>
+        <h1>Paulina powiedziała TAK! 😍</h1>
+        <p>Nie wiesz nawet, jak bardzo się cieszę 💖<br/>
+        Obiecuję mnóstwo śmiechu, ciepłych chwil i piękne walentynki ✨</p>
+      `;
+    }
+
+    // uciekający przycisk NIE
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
